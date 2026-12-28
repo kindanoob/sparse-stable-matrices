@@ -1,5 +1,7 @@
 # Irreducible stable matrices with at most ⌈3n/2⌉ nonzero entries
 
+[![DOI](https://zenodo.org/badge/github/1515805451.svg)](https://doi.org/10.5281/zenodo.25732821)
+
 A real square matrix is **stable** if all its eigenvalues have negative real part. Then every solution of x' = Ax tends to 0. It is **irreducible** if every variable influences every other one, directly or through a chain of nonzero entries. How few nonzero entries can such an n×n matrix have? Below, ⌈3n/2⌉ means 3n/2 rounded up.
 
 > **Theorem 1.** For every n ≥ 2, ⌈3n/2⌉ nonzero entries are enough.
