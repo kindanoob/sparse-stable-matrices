@@ -9,7 +9,9 @@ The four statements are in [`Cavers.lean`](Cavers.lean):
 - `theorem_2`: for n ≥ 4, `m n ≤ T n ≤ m n + 1`, and `T n` is at most 3n/2 rounded down, plus 1. Here `T n` is the smallest number of entries of a stable irreducible matrix with a stationary instability.
 - `theorem_2_odd`: for odd n ≥ 5 there is such a matrix with exactly 3n/2 entries (rounded up).
 
-What a person still has to check is that the definitions say what we mean. They are short: `HasEig`, `Stable`, `Irred`, `nnz` and `m` in `Cavers/Basic.lean`, the stationary instability `StatInst` in `Cavers/Minor.lean`, `T` in `Cavers/Stationary.lean`, and the pattern (`six`, `four`, `two`, `pat`, `evenPattern`, `pattern`) in `Cavers/Pattern.lean`.
+What a person still has to check is that the definitions say what we mean. They are short: `HasEig`, `Stable`, `Irred`, `nnz` and `m` in `Cavers/Basic.lean`, the stationary instability `StatInst` in `Cavers/Minor.lean`, `T` in `Cavers/Stationary.lean`, and the pattern (`six`, `four`, `two`, `pat`, `evenPattern`, `pattern`) in `Cavers/Pattern.lean`, which should be the one in Section 4.1 of Cavers' paper.
+
+Lean proves upper bounds. The exact values of `m n` for n ≤ 9, and so the counterexamples in PROOF.md for n = 5, 7 and 9, also use lower bounds from the literature, which are not in Lean.
 
 ## Run it
 

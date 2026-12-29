@@ -4,7 +4,7 @@ Needs only Python 3.9 or newer. All numbers are whole numbers or exact fractions
     python check.py        Theorem 1 for all sizes from 6 to 60
     python check.py 100    Theorem 1 for all sizes from 6 to 100
 Both also check the starting matrices of Theorem 2 and their extensions, which cover all odd sizes from 5 to 31,
-and at the end they damage the input in several ways and make sure that every damage is found.
+and at the end they damage the input in several ways, feed unstable and unconnected matrices to the tests, and make sure that all of this is found.
 
 The program tests the theorems for many sizes. It does not replace the proof, which covers every size.
 Entry (i, j) means row i, column j, counted from 1.
@@ -314,6 +314,15 @@ def damage_test():
         ("an entry 1 of a long step replaced by 2", lambda: step(F(-1), F(2))),
         ("an entry -beta of a long step changed a little", lambda: step(F(-999, 1000), F(1))),
     ]
+    # stable, but variable 3 stands alone, or has a link in one direction only
+    apart = {(1, 2): F(1), (2, 1): F(-1), (2, 2): F(-1), (3, 3): F(-1)}
+    need(is_stable(characteristic(apart, 3)[0]) and not any(strongly_connected(B, 3) for B in
+         (apart, {**apart, (1, 3): F(1)}, {**apart, (3, 1): F(1)})), "connection test")
+    # connected, but one sign is wrong; and x^3 + x^2 + x + 2, which has only positive coefficients
+    unstable = {**M8, (4, 3): F(28, 5)}
+    need(strongly_connected(unstable, 8) and not is_stable(characteristic(unstable, 8)[0])
+         and not is_stable([F(1), F(1), F(1), F(2)]), "stability test")
+    print("  found: matrices that are not connected, and ones that are not stable")
     for what, run in tests:
         try:
             run()

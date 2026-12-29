@@ -27,13 +27,15 @@ For odd $`n`$ the last bound equals $`\lceil 3n/2 \rceil`$, the same bound as fo
 
 Cavers defined the patterns $`M_n`$ step by step. Cavers found numbers for them that are stable in floating-point computations for even $`n \le 62`$, and other numbers for $`n \equiv 2`$ mod 4 up to 150. As Cavers notes, these computations give $`m_n < 1.5067\,n + 300`$ for $`n \ge 152`$ if they are accurate. Cavers also observed that an even case of Conjecture 4.2 gives the next odd one. So the patterns, both sets of numbers for even $`n`$ and the conjectures are due to Cavers. New here are the stability proof for all $`n`$ (Sections 2 and 3) and Theorem 2.
 
-**Earlier results on instability.** [Diego, Marcon, Müller and Sharpe](https://arxiv.org/abs/1708.09645) (Section 10.1 of the arXiv version) report the smallest numbers 4, 6, 7, 8 of links for $`n = 2, 3, 4, 5`$ and draw an example for each. Our matrix with 5 rows in Section 5 has the same network as their example, up to a change of sign of one coordinate. We add rational numbers, a test that can be extended, and the proof for all odd $`n \ge 5`$.
+**Earlier results on instability.** [Diego, Marcon, Müller and Sharpe](https://arxiv.org/abs/1708.09645) (Section 10.1 of the arXiv version) report the smallest numbers 4, 6, 7, 8 of links for a diffusion-driven instability for $`n = 2, 3, 4, 5`$ and draw an example for each. Their definition does not say whether the instability is stationary. Our matrix with 5 rows in Section 5 has the same network as their example, up to a change of sign of one coordinate. We add rational numbers, a test that can be extended, and the proof for all odd $`n \ge 5`$.
 
-Let $`S_n`$ be the smallest number if $`A - D`$ may have any eigenvalue with positive real part, also an oscillating one. Then $`m_n \le S_n \le T_n`$. [Hambric, Li, Pelejo and Shi](https://doi.org/10.3934/dcdss.2021128) conjectured $`m_n < S_n`$. Theorem 2 and the known values of $`m_n`$ give a counterexample for $`n = 5, 7, 9`$:
+Let $`S_n`$ be the smallest number if $`A - D`$ may have any eigenvalue with positive real part, also an oscillating one. Then $`m_n \le S_n \le T_n`$. [Hambric, Li, Pelejo and Shi](https://doi.org/10.3934/dcdss.2021128) conjectured $`m_n < S_n`$. An earlier counterexample is $`n = 4`$: [Millis (2023)](https://scholarworks.wm.edu/honorstheses/1906) found $`S_4 = 6`$, which equals $`m_4`$ (we have read only the abstract). Theorem 2 and the known values of $`m_n`$ give counterexamples for $`n = 5, 7, 9`$:
 
 ```math
 m_5 = S_5 = T_5 = 8, \qquad m_7 = S_7 = T_7 = 11, \qquad m_9 = S_9 = T_9 = 14.
 ```
+
+The values for $`n = 5`$ and $`7`$ use published lower bounds. The value for $`n = 9`$ uses the computer-assisted lower bound in Lin's preprint, so this counterexample depends on it.
 
 That $`S_5 = 8`$ was expected: a [project description of Shi](https://sciences.ucf.edu/math/cbms/wp-content/uploads/sites/36/2022/05/CBMS-Projects.pdf) states it as a conjecture and credits it to X. Diego.
 
@@ -81,7 +83,7 @@ For the response put an input $`w`$ at $`a`$. With $`\kappa = -\beta + \varepsil
 
 If $`G(0) \ne 0`$, then $`f(0) = -\varepsilon s\,G(0) \ne 0`$, so $`\tilde G(0) = -1`$. The last formula follows from $`\mathrm{Im}(1/f) = -\mathrm{Im} f / |f|^2`$ and $`\mathrm{Im} f(i\omega) = -\varepsilon s\,\mathrm{Im}\,G(i\omega)`$. ∎
 
-**Counting roots.** Let $`F`$ be a real monic polynomial of degree $`N`$ without roots on the imaginary axis and with $`k`$ roots in the right half-plane. As $`\omega`$ goes from $`0`$ to $`\infty`$, the net change of a continuous argument of $`F(i\omega)`$ is $`(N - 2k)\,\pi/2`$. (Count each root as often as it occurs. While $`\omega`$ goes from $`-\infty`$ to $`\infty`$, the factor $`i\omega - r`$ turns by $`+\pi`$ if the root $`r`$ is on the left and by $`-\pi`$ if it is on the right. Because $`F`$ is real, $`F(-i\omega)`$ is the mirror image of $`F(i\omega)`$, so each half of the way gives half of the total.) For $`\chi_A`$ it is $`n\pi/2`$. So the new matrix is stable if $`f(i\omega) \ne 0`$ for all $`\omega \ge 0`$ and the net change for $`f`$ is
+**Counting roots.** Let $`F`$ be a real monic polynomial of degree $`N`$ without roots on the imaginary axis and with $`k`$ roots in the right half-plane. As $`\omega`$ goes from $`0`$ to $`\infty`$, the net change of a continuous argument of $`F(i\omega)`$ is $`(N - 2k)\,\pi/2`$. (Count each root as often as it occurs. While $`\omega`$ goes from $`-\infty`$ to $`\infty`$, the factor $`i\omega - r`$ turns by $`+\pi`$ if the root $`r`$ is on the left and by $`-\pi`$ if it is on the right. Because $`F`$ is real, $`F(-i\omega)`$ is the mirror image of $`F(i\omega)`$, so each half of the way gives half of the total.) For $`\chi_A`$ it is $`n\pi/2`$. Since $`A`$ is stable, $`\chi_A(i\omega) \ne 0`$ for all real $`\omega`$. So $`\chi_A f`$ has no root on the imaginary axis if $`f(i\omega) \ne 0`$ there, and the changes of argument of $`\chi_A`$ and $`f`$ add up. Hence the new matrix is stable if $`f(i\omega) \ne 0`$ for all $`\omega \ge 0`$ and the net change for $`f`$ is
 
 - $`2\pi`$ after a long step, where the degree is $`n + 4`$,
 - $`\pi`$ after a short step, where the degree is $`n + 2`$.
@@ -214,7 +216,7 @@ Is $`m_n = \lceil 3n/2 \rceil`$ for all $`n \ge 2`$, as Cavers asks? Is $`T_n = 
 
 The folder [lean](lean/README.md) contains proofs of Theorems 1 and 2, for all $`n`$, that Lean 4 with Mathlib has checked. They use only the three standard axioms of Lean. They do not follow curves around 0.
 
-- **Theorem 1.** For even $`n \ge 6`$ Lean uses algebra: an inequality for imaginary parts passes from the last group of rows back to the first and contradicts the first rows. For odd $`n`$ it uses a compactness argument in place of the small change of eigenvalues.
+- **Theorem 1.** For even $`n \ge 6`$ Lean uses algebra: an inequality for imaginary parts passes from the last group of rows back to the first and contradicts the first rows. For odd $`n`$ it uses a compactness argument in place of the small change of eigenvalues. For $`n = 2`$ to $`5`$, where Section 3 uses the literature, Lean has its own small matrices.
 - **Theorem 2.** Lean uses the same matrices as Sections 4 and 5. In Lemma 4 it follows a path of matrices from a clearly stable one to the new one and shows that no eigenvalue meets the imaginary axis on the way. Of Lemma 3 it proves the direction that is needed: a negative principal minor of $`-A`$ gives a stationary instability.
 
 The [Lean README](lean/README.md) gives the details.
