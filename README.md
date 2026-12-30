@@ -58,7 +58,7 @@ This work was developed under my direction with extensive assistance from Claude
 - **Claude, in a separate session**, checked the published version 1.2.0. It found no error in the theorems or proofs. It suggested more careful wording in nine places and the tests of `check.py` with unstable and unconnected matrices.
 - **I** chose to pursue this problem, provided Cavers' paper, ran the checks with Codex and with Claude in a separate session and passed on what they found, asked for the Lean proof of Theorem 2, and decided what is published and in which form.
 
-I reviewed the formal problem statement, the code and the text, and I take full responsibility for this repository. Lean 4 (`lake build`) mechanically checks both theorems for every n. `check.py` tests them with exact fractions for finitely many sizes. No mathematician has reviewed this work yet.
+I read the formal problem statement and the proof, ran `check.py` and looked through the code. I did not verify every step of the proof myself. I take full responsibility for this repository. Lean 4 (`lake build`) mechanically checks both theorems for every n. `check.py` tests them with exact fractions for finitely many sizes. No mathematician has reviewed this work yet.
 
 ## Files
 
